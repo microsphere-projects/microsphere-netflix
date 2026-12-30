@@ -44,7 +44,7 @@ import static io.microsphere.logging.LoggerFactory.getLogger;
 import static java.lang.Thread.sleep;
 
 /**
- * Customized EurekaServer Listener
+ * Customized Eureka Server listener
  *
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see ReplicatedInstanceListener
@@ -66,7 +66,7 @@ public class EurekaServerListener implements ServletContextListener, DisposableB
 
     private final String actionMetadataKey;
 
-    private final long deregistionDelay;
+    private final long deregistrationDelay;
 
     volatile boolean deregistered = false;
 
@@ -77,7 +77,7 @@ public class EurekaServerListener implements ServletContextListener, DisposableB
         this.registry = getPeerAwareInstanceRegistry(eurekaServerContext);
         this.instanceNamePrefix = eurekaServerProperties.getInstanceNamePrefix();
         this.actionMetadataKey = eurekaServerProperties.getActionKey();
-        this.deregistionDelay = eurekaServerProperties.getDeregistrationDelay();
+        this.deregistrationDelay = eurekaServerProperties.getDeregistrationDelay();
     }
 
     @Override
@@ -108,8 +108,8 @@ public class EurekaServerListener implements ServletContextListener, DisposableB
         }
         try {
             doReplicateInstance(instance, Cancel);
-            sleep(deregistionDelay);
-            logger.info("The current instance[appName : '{}' , id : '{}' ] was deregistered before {}s!", appName, id, deregistionDelay);
+            sleep(deregistrationDelay);
+            logger.info("The current instance [appName : '{}', id : '{}'] was deregistered after {}ms!", appName, id, deregistrationDelay);
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
         }
@@ -151,13 +151,13 @@ public class EurekaServerListener implements ServletContextListener, DisposableB
     static CodecWrapper getCodecWrapper(EurekaServerContext eurekaServerContext) {
         ServerCodecs serverCodecs = eurekaServerContext.getServerCodecs();
         CodecWrapper codecWrapper = serverCodecs.getFullJsonCodec();
-        logger.info("The CodecWrapper was gotten : {}", codecWrapper);
+        logger.info("The CodecWrapper was obtained : {}", codecWrapper);
         return codecWrapper;
     }
 
     static PeerAwareInstanceRegistry getPeerAwareInstanceRegistry(EurekaServerContext eurekaServerContext) {
         PeerAwareInstanceRegistry registry = eurekaServerContext.getRegistry();
-        logger.info("The PeerAwareInstanceRegistry was gotten : {}", registry);
+        logger.info("The PeerAwareInstanceRegistry was obtained : {}", registry);
         return registry;
     }
 

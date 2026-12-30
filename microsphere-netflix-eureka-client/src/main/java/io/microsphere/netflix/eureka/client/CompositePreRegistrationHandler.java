@@ -32,7 +32,7 @@ import static java.util.Collections.sort;
 import static java.util.Collections.unmodifiableList;
 
 /**
- * The Composite class of {@link PreRegistrationHandler}, the element of which can implement {@link Prioritized}.
+ * The composite {@link PreRegistrationHandler}, whose elements may implement {@link Prioritized}.
  *
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see PreRegistrationHandler

@@ -29,7 +29,6 @@ import io.microsphere.annotation.Nullable;
 import io.microsphere.logging.Logger;
 import io.microsphere.netflix.eureka.server.spring.cloud.EurekaServerProperties;
 import jakarta.servlet.ServletContext;
-import jakarta.servlet.ServletContextAttributeListener;
 import jakarta.servlet.ServletContextEvent;
 import jakarta.servlet.ServletContextListener;
 import org.apache.catalina.tribes.ChannelListener;
@@ -54,14 +53,12 @@ import static org.apache.catalina.tribes.tipis.AbstractReplicatedMap.MapMessage.
  * Replicated Instance Listener implements
  * <ul>
  *     <li>{@link ServletContextListener}</li>
- *     <li>{@link ServletContextAttributeListener}</li>
  *     <li>{@link ChannelListener}</li>
  * </ul>
  *
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see EurekaServerListener
  * @see ServletContextListener
- * @see ServletContextAttributeListener
  * @see ChannelListener
  * @since 1.0.0
  */
@@ -151,7 +148,7 @@ public class ReplicatedInstanceListener implements ServletContextListener, Chann
 
         if (key instanceof String) {
             String name = (String) key;
-            if (isReplicateInstanceName(name)) {
+            if (isReplicatedInstanceName(name)) {
                 async(() -> {
                     String json = (String) mapMessage.getValue();
                     process(json);
@@ -171,7 +168,7 @@ public class ReplicatedInstanceListener implements ServletContextListener, Chann
         });
     }
 
-    private boolean isReplicateInstanceName(String name) {
+    private boolean isReplicatedInstanceName(String name) {
         return name.startsWith(this.eurekaServerProperties.getInstanceNamePrefix());
     }
 

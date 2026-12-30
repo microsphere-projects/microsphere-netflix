@@ -21,9 +21,6 @@ package io.microsphere.netflix.eureka.server.spring.cloud.tomcat.servlet.listene
 import jakarta.servlet.ServletContextEvent;
 import org.junit.jupiter.api.Test;
 
-import java.util.Map;
-
-import static io.microsphere.collection.Maps.ofMap;
 import static io.microsphere.util.ArrayUtils.ofArray;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertTrue;

@@ -30,7 +30,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 public class EurekaServerProperties {
 
     /**
-     * Enabled
+     * Whether the Eureka Server features are enabled
      */
     private boolean enabled;
 
@@ -92,12 +92,12 @@ public class EurekaServerProperties {
     public static class Replication {
 
         /**
-         * The replication instance Name Prefix
+         * The prefix of the replication instance name
          */
         private String instanceNamePrefix = "ReplicatedInstance-";
 
         /**
-         * The replication timeout(unit : milliseconds)
+         * The replication timeout (in milliseconds)
          */
         private int timeout = 15000;
 
@@ -140,7 +140,7 @@ public class EurekaServerProperties {
         public static class Metadata {
 
             /**
-             * The metadata 'action' key
+             * The metadata key for the action
              */
             private String actionKey = "_action_";
 
@@ -192,7 +192,7 @@ public class EurekaServerProperties {
     public static class Deregistration {
 
         /**
-         * Netflix Eureka Server Deregistration Delay(unit : milliseconds)
+         * Netflix Eureka Server deregistration delay (in milliseconds)
          */
         private long delay = 5000;
 
