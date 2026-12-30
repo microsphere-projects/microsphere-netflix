@@ -41,7 +41,7 @@ public interface PropertyConstants {
     String DEFAULT_EUREKA_ENABLED_PROPERTY_VALUE = "true";
 
     /**
-     * The "enabled" property name of Microsphere Netflix Eureka: "microsphere.eureka.enabled"
+     * The "enabled" property name of Microsphere Netflix Eureka : "microsphere.eureka.enabled"
      */
     @ConfigurationProperty(
             type = boolean.class,

@@ -47,7 +47,7 @@ public interface PropertyConstants {
     String EUREKA_CLIENT_ENABLED_PROPERTY_NAME = EUREKA_CLIENT_PROPERTY_NAME_PREFIX + ENABLED_PROPERTY_NAME;
 
     /**
-     * The "enabled" property name of Microsphere multiple EurekaClient feature: "microsphere.spring.cloud.eureka.client.multiple"
+     * The "multiple" property name of Microsphere multiple EurekaClient feature: "microsphere.eureka.client.multiple"
      *
      * @see com.netflix.discovery.EurekaClient
      */

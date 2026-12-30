@@ -30,7 +30,7 @@ import static java.lang.annotation.ElementType.TYPE;
 import static java.lang.annotation.RetentionPolicy.RUNTIME;
 
 /**
- * Provides a more succinct conditional {@link EurekaClient} Available
+ * A more succinct condition for the availability of {@link EurekaClient}
  *
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see ConditionalOnEurekaClientEnabled

@@ -25,7 +25,7 @@ import org.springframework.context.ApplicationEventPublisherAware;
 import org.springframework.context.PayloadApplicationEvent;
 
 /**
- * {@link EurekaEventListener} for Propagating the {@link EurekaEvent} to Spring {@link ApplicationContext}
+ * {@link EurekaEventListener} for propagating the {@link EurekaEvent} to the Spring {@link ApplicationContext}
  *
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see EurekaEventListener

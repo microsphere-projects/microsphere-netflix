@@ -70,7 +70,7 @@ import static org.springframework.boot.autoconfigure.condition.ConditionalOnWebA
 import static org.springframework.util.StreamUtils.copyToString;
 
 /**
- * The Auto-{@link Configuration @Configuration} class for Netflix Eureka Server Replication on the Embedded Tomcat
+ * The Auto-Configuration class for Netflix Eureka Server replication on embedded Tomcat
  *
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see EurekaServerListener
@@ -177,7 +177,7 @@ public class TomcatEurekaServerReplicationAutoConfiguration implements EmbeddedV
     }
 
     private void initEmbeddedTomcat(Context context) {
-        logger.info("Current Eureka Server is initializing on the embedded Tomcat Web Server[context : {}]", context);
+        logger.info("Current Eureka Server is initializing on the embedded Tomcat Web Server [context : {}]", context);
         Host host = (Host) context.getParent();
         try {
             SimpleTcpCluster cluster = buildCluster();
@@ -294,8 +294,8 @@ public class TomcatEurekaServerReplicationAutoConfiguration implements EmbeddedV
             } else {
                 replicatedMap.put(name, value);
             }
-            logger.info("The ServletContextAttributeEvent[name : {} , value : {} , removed : {}] has been processed!"
-                    , name, value, removed);
+            logger.info("The ServletContextAttributeEvent [name : {}, value : {}, removed : {}] has been processed!",
+                    name, value, removed);
         }
     }
 }
