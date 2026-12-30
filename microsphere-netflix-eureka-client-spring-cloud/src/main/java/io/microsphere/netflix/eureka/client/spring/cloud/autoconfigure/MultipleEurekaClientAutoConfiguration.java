@@ -30,7 +30,6 @@ import org.aopalliance.intercept.MethodInterceptor;
 import org.aopalliance.intercept.MethodInvocation;
 import org.springframework.aop.PointcutAdvisor;
 import org.springframework.aop.support.NameMatchMethodPointcutAdvisor;
-import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.boot.autoconfigure.AutoConfigureAfter;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
@@ -54,11 +53,12 @@ import static io.microsphere.netflix.eureka.client.constants.PropertyConstants.E
 import static io.microsphere.netflix.eureka.client.spring.cloud.autoconfigure.MultipleEurekaClientAutoConfiguration.EurekaClientMethodInterceptor.GET_APPLICATIONS_METHOD_NAME;
 import static io.microsphere.netflix.eureka.client.spring.cloud.autoconfigure.MultipleEurekaClientAutoConfiguration.EurekaClientMethodInterceptor.GET_INSTANCES_BY_VIP_ADDRESS_METHOD_NAME;
 import static org.springframework.aop.support.AopUtils.isAopProxy;
+import static org.springframework.beans.BeanUtils.copyProperties;
 import static org.springframework.beans.factory.config.BeanDefinition.ROLE_INFRASTRUCTURE;
 import static org.springframework.cloud.netflix.eureka.EurekaClientConfigBean.DEFAULT_ZONE;
 
 /**
- * Auto-Configuration Class to support multiple {@link EurekaClient}
+ * Auto-Configuration class to support multiple {@link EurekaClient} instances
  *
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see org.springframework.cloud.netflix.eureka.EurekaClientAutoConfiguration
@@ -88,7 +88,7 @@ public class MultipleEurekaClientAutoConfiguration {
 
     private final ObjectProvider<EurekaClient> eurekaClientObjectProvider;
 
-    private List<EurekaClient> eurekaClients; // EurekaClient list as the local storage
+    private List<EurekaClient> eurekaClients; // The EurekaClient list used as local storage
 
     public MultipleEurekaClientAutoConfiguration(ObjectProvider<ApplicationInfoManager> applicationInfoManager,
                                                  ObjectProvider<EurekaClientConfig> eurekaClientConfig,
@@ -199,7 +199,7 @@ public class MultipleEurekaClientAutoConfiguration {
 
     private EurekaClientConfig customizeEurekaClientConfig(EurekaClientConfig eurekaClientConfig, int index) {
         EurekaClientConfigBean copy = new EurekaClientConfigBean();
-        BeanUtils.copyProperties(eurekaClientConfig, copy);
+        copyProperties(eurekaClientConfig, copy);
         // Reset service URL
         Map<String, String> serviceUrlsMap = copy.getServiceUrl();
         for (Map.Entry<String, String> entry : serviceUrlsMap.entrySet()) {
