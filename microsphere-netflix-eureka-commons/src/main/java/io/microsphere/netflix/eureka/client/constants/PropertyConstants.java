@@ -49,7 +49,7 @@ public interface PropertyConstants {
     /**
      * The "multiple" property name of Microsphere multiple EurekaClient feature: "microsphere.eureka.client.multiple"
      *
-     * @see com.netflix.discovery.EurekaClient
+     * @see <a href="https://javadoc.io/doc/com.netflix.eureka/eureka-client/latest/com/netflix/discovery/EurekaClient.html">EurekaClient</a>
      */
     @ConfigurationProperty(
             type = boolean.class,

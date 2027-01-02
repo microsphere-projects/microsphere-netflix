@@ -76,7 +76,7 @@ import static org.springframework.util.StreamUtils.copyToString;
  * @see EurekaServerListener
  * @see ReplicatedInstanceListener
  * @see org.springframework.boot.autoconfigure.web.servlet.ServletWebServerFactoryAutoConfiguration
- * @see org.springframework.boot.tomcat.autoconfigure.servlet.TomcatServletWebServerAutoConfiguration
+ * @see <a href="https://docs.spring.io/spring-boot/4.0/api/java/org/springframework/boot/tomcat/autoconfigure/servlet/TomcatServletWebServerAutoConfiguration.html">TomcatServletWebServerAutoConfiguration (Spring Boot 4.x)</a>
  * @see org.springframework.cloud.netflix.eureka.server.EurekaServerAutoConfiguration
  * @see TomcatServletWebServerFactory
  * @see org.apache.catalina.startup.Tomcat
